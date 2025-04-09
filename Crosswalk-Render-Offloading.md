@@ -5,7 +5,8 @@ Dev Notes:
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/querybuilder.json?type=nt:base&property=jcr:uuid&property.value=<UUID>&p.limit=1&p.hits=full&p.nodedepth=-1`
 
-- 
+- Pagination not implemented
+
 
 ```mermaid
 sequenceDiagram
