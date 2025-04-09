@@ -7,6 +7,8 @@ Dev Notes:
 
 - Pagination not implemented
 
+- to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
+
 
 ```mermaid
 sequenceDiagram
