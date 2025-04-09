@@ -1,5 +1,3 @@
-Welcome to the sites-content-api-poc wiki!
-
 Sequence Diagram
 
 ```mermaid
