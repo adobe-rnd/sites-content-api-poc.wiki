@@ -1,5 +1,12 @@
 Sequence Diagram
 
+Dev Notes:
+- Fetch pages from AEM via QueryBuilder, addressing via jcr:id should be revisited, does not seem to work directly:
+  
+  `https://author-p130360-e1272151.adobeaemcloud.com/bin/querybuilder.json?type=nt:base&property=jcr:uuid&property.value=<UUID>&p.limit=1&p.hits=full&p.nodedepth=-1`
+
+- 
+
 ```mermaid
 sequenceDiagram
     participant consumer as Consumer Helix UE
