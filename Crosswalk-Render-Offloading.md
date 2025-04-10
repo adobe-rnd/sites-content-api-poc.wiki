@@ -1,9 +1,5 @@
-Sequence Diagram
-
 Dev Notes:
 - ✅ Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder not needed Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>.1.json`
-
-- ⚠️ Pagination not implemented
 
 - 🛑 ✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
   
@@ -19,6 +15,9 @@ Dev Notes:
   💡 encode the information in a different way in the first place, so that when helix comes with the fetchHtmlUrl we can read out the required info from the path part 
 
 - ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
+
+- ⚠️ for this use case only /pages/byUrl and /pages/<pageId>/content are needed and implemented
+
 
 
 
