@@ -1,7 +1,7 @@
 Sequence Diagram
 
 Dev Notes:
-- Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder not needed Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>.1.json`
+- ✅ Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder not needed Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>.1.json`
 
 - ⚠️ Pagination not implemented
 
@@ -9,7 +9,9 @@ Dev Notes:
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
+- Example for how Helix will call back:
   
+  `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
 
 
 
