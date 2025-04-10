@@ -18,6 +18,28 @@ Dev Notes:
 
 
 
+- Example Request:
+
+  `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Findex.html`
+
+  Example Response:
+
+  ```json
+  {
+    "id": "105c6b16-2aed-47c0-ac9d-771e66e90d9d",
+    "siteId": "8a88aa9a-da0f-40d4-9795-055172302541",
+    "path": "/index",
+    "title": null,
+    "name": "index",
+    "description": null,
+    "metadata": {
+      "ghOwner": "adobe-rnd",
+      "ghRepo": "aem-boilerplate-xwalk"
+    }
+  }
+  ```
+
+
 ```mermaid
 sequenceDiagram
     participant consumer as Consumer Helix UE
