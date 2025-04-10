@@ -1,13 +1,17 @@
 Sequence Diagram
 
 Dev Notes:
-- Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>` could theoretically work but perhaps is not permitted (should be revisited):
+- Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder not needed Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>.1.json`
+
+- ⚠️ Pagination not implemented
+
+- ⚠️✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
   
-  `https://author-p130360-e1272151.adobeaemcloud.com/bin/querybuilder.json?type=nt:base&property=jcr:uuid&property.value=<UUID>&p.limit=1&p.hits=full&p.nodedepth=-1`
+  this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
-- Pagination not implemented
+  
 
-- to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
+
 
 
 ```mermaid
