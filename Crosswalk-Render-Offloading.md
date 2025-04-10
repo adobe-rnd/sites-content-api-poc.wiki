@@ -14,7 +14,7 @@ Dev Notes:
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
   with ghOwner: adobe-rnd, ghRepo: aem-boilerplate-xwalk ghBranch: main, actual path to page node within site: /index
 
-  This leads to two request round trips against the aem querybuilder to get the siteName from /conf 1️⃣ and then fetch the Site and Page infos 2️⃣
+  This leads to two request round trips with a GET against AEM QueryBuilder (see `determineAemSiteNameByOwnerAndRepo()` in the code) to get the siteName from /conf  1️⃣  and then fetch the Site and Page infos 2️⃣ (see `determineSiteIdPageIdByAemSiteNameAndPageName()` in the code)
   
   💡 encode the information in a different way in the first place, so that when helix comes with the fetchHtmlUrl we can read out the required info from the path part 
 
@@ -56,7 +56,11 @@ sequenceDiagram
     activate xwalk
     xwalk ->> pages: GET /pages/byUrl?url=<fetchHtmlUrl>
     activate pages
-    pages ->> aem: 1️⃣ GET /content/(org)/site/path.json
+    pages ->> aem: 1️⃣ determineAemSiteNameByOwnerAndRepo()
+    activate aem
+    aem -->> pages: return JCR Nodes(JSON)
+    deactivate aem
+    pages ->> aem: 2️⃣ determineSiteIdPageIdByAemSiteNameAndPageName()
     activate aem
     aem -->> pages: return JCR Nodes(JSON)
     deactivate aem
