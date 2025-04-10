@@ -12,6 +12,7 @@ Dev Notes:
 - Example for how Helix will call back with the following kind of URL (let's call it a fetchHtmlUrl):
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
+  with ghOrgId = adobe-rnd, ghSiteId aem-boilerplate-xwalk/main
 
 - ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
 
