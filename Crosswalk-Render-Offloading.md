@@ -12,13 +12,13 @@ Dev Notes:
 - Example for how Helix will call back with the following kind of URL (let's call it a fetchHtmlUrl):
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
-  with ghOwner = adobe-rnd, ghRepo=aem-boilerplate-xwalk, ghBranch=main, actual path=index.html
+  with ghOwner: adobe-rnd, ghRepo: aem-boilerplate-xwalk ghBranch: main, actual path to page node within site: /index
 
 - ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
 
 
 
-- Example Request:
+- Example `fetchHtmlUrl` Request:
 
   `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Findex.html`
 
