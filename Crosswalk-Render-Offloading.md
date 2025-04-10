@@ -9,7 +9,7 @@ Dev Notes:
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
-- Example for how Helix will call back:
+- Example for how Helix will call back with the following kind of URL (let's call it a fetchHtmlUrl):
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
 
@@ -25,13 +25,9 @@ sequenceDiagram
     participant pages as /pages Impl
     participant aem as AEM Author Instance
 
-    consumer ->> xwalk: GET /content/org/site/path
+    consumer ->> xwalk: GET <fetchHtmlUrl>
     activate xwalk
-    xwalk ->> sites: GET /sites/search?org=org&site=site
-    activate sites
-    sites -->> xwalk: return siteId
-    deactivate sites
-    xwalk ->> pages: GET /pages/byUrl?path=/path&siteId=xyz
+    xwalk ->> pages: GET /pages/byUrl?url=<fetchHtmlUrl>
     activate pages
     pages ->> aem: GET /content/(org)/site/path.json
     activate aem
