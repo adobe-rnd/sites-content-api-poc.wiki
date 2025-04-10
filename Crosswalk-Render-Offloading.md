@@ -13,7 +13,7 @@ Dev Notes:
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
 
-- ⚠️ Passthrough 400, 401 Errors on AEM to caller
+- ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
 
 
 
