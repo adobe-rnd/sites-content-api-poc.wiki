@@ -5,7 +5,7 @@ Dev Notes:
 
 - ⚠️ Pagination not implemented
 
-- ⚠️✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
+- 🛑 ✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
@@ -13,6 +13,7 @@ Dev Notes:
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
 
+- ⚠️ Passthrough 400, 401 Errors on AEM to caller
 
 
 
