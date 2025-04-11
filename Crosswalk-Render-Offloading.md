@@ -1,7 +1,7 @@
 Dev Notes:
-- ✅ Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder not needed Fetch pages from AEM via QueryBuilder, addressing via `/_jcr_id/<UUID>.1.json`
+- ✅ Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder is not needed
 
-- 🛑 ✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we the the JSON models from UE > this is tricky as we would need the "external" Edge Delivery Services URL of a page/project
+- 🛑 ✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we need the JSON models from UE in order to determine the sequencing of the properties to render. This is tricky as we would need the "external" Edge Delivery Services URL of a page/project.
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
