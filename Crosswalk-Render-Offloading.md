@@ -5,14 +5,14 @@ Dev Notes:
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
-- ⚠️ For now, the URL published and coming from Helix is as follows (let's call it a fetchHtmlUrl):
+- ⚠️💡 For now, the URL published and coming from Helix is as follows (let's call it a fetchHtmlUrl):
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
   with ghOwner: adobe-rnd, ghRepo: aem-boilerplate-xwalk ghBranch: main, actual path to page node within site: /index
 
-  This leads to two request round trips with a GET against AEM QueryBuilder (see `determineAemSiteNameByOwnerAndRepo()` in the code) to get the siteName from /conf  1️⃣  and then fetch the Site and Page infos 2️⃣ (see `determineSiteIdPageIdByAemSiteNameAndPageName()` in the code)
+  In the current implementation, this leads to two request round trips with a GET against AEM QueryBuilder (see `determineAemSiteNameByOwnerAndRepo()` in the code) to get the siteName from /conf  1️⃣  and then fetch the Site and Page infos 2️⃣ (see `determineSiteIdPageIdByAemSiteNameAndPageName()` in the code)
   
-  💡 encode the information in a different way in the first place, so that when helix comes with the fetchHtmlUrl we can read out the required info from the path part 
+  💡 To be continued: It would be better to encode the information in a different way in the first place, so that when Helix comes with the fetchHtmlUrl we can read out all the required information to build the pages/byUrl response from the path part 
 
 - ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
 
