@@ -5,7 +5,7 @@ Dev Notes:
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
-- ⚠️💡 For now, the URL published and coming from Helix is as follows (let's call it a fetchHtmlUrl):
+- 🛑 💡 For now, the URL published and coming from Helix is as follows (let's call it a fetchHtmlUrl):
   
   `https://author-p130360-e1272151.adobeaemcloud.com/bin/franklin.delivery/adobe-rnd/aem-boilerplate-xwalk/main/index.html`
   with ghOwner: adobe-rnd, ghRepo: aem-boilerplate-xwalk ghBranch: main, actual path to page node within site: /index
