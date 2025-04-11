@@ -56,7 +56,6 @@ Dev Notes:
 sequenceDiagram
     participant consumer as Consumer Helix UE
     participant xwalk as XWalk Service
-    participant sites as /sites Impl
     participant pages as /pages Impl
     participant aem as AEM Author Instance
 
@@ -72,7 +71,7 @@ sequenceDiagram
     activate aem
     aem -->> pages: return JCR Nodes(JSON)
     deactivate aem
-    pages -->> xwalk: return page data (JSON)
+    pages -->> xwalk: return page data with pageId (JSON)
     deactivate pages
     xwalk ->> pages: GET /pages/<pageId>/content
     activate pages
