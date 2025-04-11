@@ -23,28 +23,30 @@ Dev Notes:
 
 - ℹ️ Example `fetchHtmlUrl` Request in 2️⃣:
 
-  `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Findex.html`
+  `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Fdrafts%2Fdrudolph%2Fquote.html`
 
   Example Response:
 
   ```json
   {
-    "id": "105c6b16-2aed-47c0-ac9d-771e66e90d9d",
+    "id": "3acd7b64-1bf1-48cb-ad51-5f82f481cdac",
     "siteId": "8a88aa9a-da0f-40d4-9795-055172302541",
-    "title": "Index",
+    "title": "Quote",
+    "parentPageId": "d7eaf451-41a3-4693-ac1b-a8aba8b84f58",
+    "description": "If my calculations are correct, when this baby hits 88 miles per hour you're gonna see some serious ...",
     "created": {
-      "at": "Fri Mar 08 2024 11:32:54 GMT+0000",
+      "at": "Wed Jan 08 2025 08:13:23 GMT+0000",
       "by": "drudolph@adobe.com"
     },
     "modified": {
-      "at": "Thu Apr 10 2025 12:22:02 GMT+0000",
-      "by": "mhaack@adobe.com"
-    },
-    "published": {
-      "at": "Thu Apr 10 2025 22:26:06 GMT+0000",
+      "at": "Fri Apr 11 2025 11:12:11 GMT+0000",
       "by": "terinmez@adobe.com"
     },
-    "path": "/index"
+    "published": {
+      "at": "Fri Mar 28 2025 08:50:31 GMT+0000",
+      "by": "drudolph@adobe.com"
+    },
+    "path": "/drafts/drudolph/quote"
   }
   ```
 
