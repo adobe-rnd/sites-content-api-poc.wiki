@@ -18,8 +18,9 @@ Dev Notes:
 
 - ⚠️ for this use case only /pages/byUrl and /pages/<pageId>/content are needed and implemented
 
+- ❓ how can the edge based content API impl be behind the API router?
 
-
+- ❓ how does the function how about the AEM context aka. Author endpoint.
 
 - ℹ️ Example `fetchHtmlUrl` Request in 2️⃣:
 
