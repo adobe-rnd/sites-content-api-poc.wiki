@@ -56,21 +56,28 @@ Dev Notes:
 sequenceDiagram
     participant consumer as Consumer Helix UE
     participant xwalk as XWalk Service
-    participant pages as /pages Impl
-    participant aem as AEM Author Instance
-
-    consumer ->> xwalk: GET <fetchHtmlUrl>
+    box darkgrey author-{programId}-{envId}.adobeaemcloud.com
+      participant pages as /pages Impl
+      participant aem as AEM Author Instance
+    end
+    consumer ->> xwalk: GET {fetchHtmlUrl}
     activate xwalk
-    xwalk ->> pages: GET /pages/byUrl?url=<fetchHtmlUrl>
+    xwalk ->> pages: GET /pages/byUrl?url={fetchHtmlUrl}
     activate pages
-    pages ->> aem: 1️⃣ determineAemSiteNameByOwnerAndRepo()
+    pages ->> pages: 1️⃣ determineAemSiteNameByOwnerAndRepo()
+    activate pages
+    pages ->> aem: 1️⃣ /bin/querybuilder.json
     activate aem
-    aem -->> pages: return JCR Nodes(JSON)
+    aem -->> pages: return /conf/{aemSiteName}/ in jcr:path (JSON)
     deactivate aem
-    pages ->> aem: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
+    deactivate pages
+    pages ->> pages: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
+    activate pages
+    pages ->> aem: 2️⃣ /bin/querybuilder.json
     activate aem
-    aem -->> pages: return JCR Nodes(JSON)
+    aem -->> pages: return JCR Node Hits (JSON)
     deactivate aem
+    deactivate pages
     pages -->> xwalk: return page data with pageId (JSON)
     deactivate pages
     xwalk ->> pages: GET /pages/<pageId>/content
