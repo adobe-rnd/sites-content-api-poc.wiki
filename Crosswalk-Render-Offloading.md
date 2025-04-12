@@ -62,33 +62,35 @@ sequenceDiagram
     end
     consumer ->> xwalk: GET {fetchHtmlUrl}
     activate xwalk
-    xwalk ->> pages: GET /pages/byUrl?url={fetchHtmlUrl}
-    activate pages
-    pages ->> pages: 1️⃣ determineAemSiteNameByOwnerAndRepo()
-    activate pages
-    pages ->> aem: 1️⃣ /bin/querybuilder.json
-    activate aem
-    aem -->> pages: return /conf/{aemSiteName}/ in jcr:path (JSON)
-    deactivate aem
-    deactivate pages
-    pages ->> pages: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
-    activate pages
-    pages ->> aem: 2️⃣ /bin/querybuilder.json
-    activate aem
-    aem -->> pages: return JCR Node Hits (JSON)
-    deactivate aem
-    deactivate pages
-    pages -->> xwalk: return page data with pageId (JSON)
-    deactivate pages
-    xwalk ->> pages: GET /pages/<pageId>/content
-    activate pages
-    pages ->> aem: GET /content/(org)/site/path.json
-    activate aem
-    aem -->> pages: return JCR Nodes(JSON)
-    deactivate aem
-    pages -->> xwalk: return page content (HTML)
-    deactivate pages
-    xwalk -->> consumer: return
+      xwalk ->> pages: GET /pages/byUrl?url={fetchHtmlUrl}
+      activate pages
+        pages ->> pages: 1️⃣ determineAemSiteNameByOwnerAndRepo()
+        activate pages
+          pages ->> aem: 1️⃣ /bin/querybuilder.json
+          activate aem
+            aem -->> pages: return /conf/{aemSiteName}/ in jcr:path (JSON)
+          deactivate aem
+          pages -->> pages: return aemSiteName
+        deactivate pages
+        pages ->> pages: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
+        activate pages
+          pages ->> aem: 2️⃣ /bin/querybuilder.json
+          activate aem
+            aem -->> pages: return JCR Node Hits (JSON)
+          deactivate aem
+          pages -->> pages: return pageId, siteId, parentPageId ...
+        deactivate pages
+        pages -->> xwalk: return page data with pageId (JSON)
+      deactivate pages
+      xwalk ->> pages: GET /pages/<pageId>/content
+      activate pages
+        pages ->> aem: GET /content/(org)/site/path.json
+        activate aem
+          aem -->> pages: return JCR Nodes(JSON)
+        deactivate aem
+        pages -->> xwalk: return page content (HTML)
+      deactivate pages
+      xwalk -->> consumer: return
     deactivate xwalk
 
 ```
