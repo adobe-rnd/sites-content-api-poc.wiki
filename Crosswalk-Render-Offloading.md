@@ -56,7 +56,7 @@ Dev Notes:
 sequenceDiagram
     participant consumer as Consumer Helix UE
     participant xwalk as XWalk Service
-    box darkgrey author-{programId}-{envId}.adobeaemcloud.com
+    box darkslategray author-{programId}-{envId}.adobeaemcloud.com
       participant pages as /pages Impl
       participant aem as AEM Author Instance
     end
