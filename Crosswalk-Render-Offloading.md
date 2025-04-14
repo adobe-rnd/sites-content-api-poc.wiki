@@ -56,7 +56,7 @@ Dev Notes:
 sequenceDiagram
     participant consumer as Consumer Helix UE
     participant xwalk as XWalk Service (Cloudflare)
-    box slategray <br/>author-{programId}-{envId}.adobeaemcloud.com
+    box slategray <br/>author-p{programId}-e{envId}.adobeaemcloud.com
       participant pages as /pages Impl (Cloudflare)
       participant aem as AEM Author Instance<br/>(JVM)
     end
