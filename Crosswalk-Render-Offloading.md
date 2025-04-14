@@ -22,7 +22,7 @@ Dev Notes:
 
 - ❓ how does the function how about the AEM context aka. Author endpoint.
 
-- ℹ️ Example `fetchHtmlUrl` Request in 2️⃣:
+- ℹ️ Example `fetchHtmlUrl` request going into 1️⃣ and response coming out of 2️⃣:
 
   `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Fdrafts%2Fdrudolph%2Fquote.html`
 
