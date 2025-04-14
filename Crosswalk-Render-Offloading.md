@@ -14,13 +14,25 @@ Dev Notes:
   
   💡 To be continued: It would be better to encode the information in a different way in the first place, so that when Helix comes with the fetchHtmlUrl we can read out all the required information to build the pages/byUrl response from the path part 
 
-- ⚠️ Passthrough 400, 401 Errors on AEM to caller not implemented
+- ⚠️✅ Passthrough 400, 401 Errors on AEM to caller not implemented
 
-- ⚠️ for this use case only /pages/byUrl and /pages/<pageId>/content are needed and implemented
+- ⚠️ For this use case, only `/pages?siteId=<siteId>&path=<path>` and `/pages/<pageId>/content` are needed and implemented
 
-- ❓ how can the edge based content API impl be behind the API router?
+- ❓ How can the edge based content API impl be behind the API router?
+  
+  💡 The /pages endpoint will be bucketed: `author-p<programId>-e<envId>.adobeaemcloud.com/adobe/pages`. The API router is able to route all bucketed requests that have the path /adobe/pages to the same Cloudflare Worker.
 
-- ❓ how does the function how about the AEM context aka. Author endpoint.
+- ❓ How does the function how about the AEM context aka. Author endpoint.
+  
+  💡 The XWalk Renderer will need to extract the program and env information from the XwalkPageId. This is specified in the fstab.yaml and determines the mountpoint. The new mountpoint will be of shape:
+  ```
+  https://xwalk-renderer.adobeaem.workers.dev/xwalkpage/130360:1272151:1534567d-9937-4e40-85ff-369a8ed45367/main
+                                    programId------------^
+                                    envId------------------------^
+                                    siteId (AEM jcr:uuid)--------------------------^
+                                    branch ------------------------------------------------------------------^
+  ```
+
 
 - ℹ️ Example `fetchHtmlUrl` request going into 1️⃣ and response coming out of 2️⃣:
 
@@ -51,11 +63,13 @@ Dev Notes:
   }
   ```
 
+# Version 1
+- `/pages/byUrl` does not make sense because one needs to know the bucket to actually call the endpoint before.
 
 ```mermaid
 sequenceDiagram
     participant consumer as Consumer Helix UE
-    participant xwalk as XWalk Service (Cloudflare)
+    participant xwalk as XWalk Renderer (Cloudflare)
     box slategray <br/>author-p{programId}-e{envId}.adobeaemcloud.com
       participant pages as /pages Impl (Cloudflare)
       participant aem as AEM Author Instance<br/>(JVM)
@@ -73,6 +87,44 @@ sequenceDiagram
           pages -->> pages: return aemSiteName
         deactivate pages
         pages ->> pages: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
+        activate pages
+          pages ->> aem: 2️⃣ /bin/querybuilder.json
+          activate aem
+            aem -->> pages: return JCR Node Hits (JSON)
+          deactivate aem
+          pages -->> pages: return pageId, siteId, parentPageId ...
+        deactivate pages
+        pages -->> xwalk: return page data with pageId (JSON)
+      deactivate pages
+      xwalk ->> pages: GET /pages/<pageId>/content
+      activate pages
+        pages ->> aem: GET /content/(org)/site/path.json
+        activate aem
+          aem -->> pages: return JCR Nodes(JSON)
+        deactivate aem
+        pages -->> xwalk: return page content (HTML)
+      deactivate pages
+      xwalk -->> consumer: return
+    deactivate xwalk
+
+```
+
+# Version 2
+- use `/pages?siteId={siteId}&path={path}` to filter down result set and return 1 item in the result set.
+
+```mermaid
+sequenceDiagram
+    participant consumer as Consumer Helix UE
+    participant xwalk as XWalk Renderer (Cloudflare)
+    box slategray <br/>author-p{programId}-e{envId}.adobeaemcloud.com
+      participant pages as /adobe/pages Impl (Cloudflare)
+      participant aem as AEM Author Instance<br/>(JVM)
+    end
+    consumer ->> xwalk: GET /xwalkpage/{programId}:{envId}:{siteId}<br/>/{branch}/{path}
+    activate xwalk
+      xwalk ->> pages: GET /adobe/pages?siteId={siteId}&path={path}
+      activate pages
+        pages ->> pages: 2️⃣ determinePageInfoBySiteIdAndPagePath()
         activate pages
           pages ->> aem: 2️⃣ /bin/querybuilder.json
           activate aem
