@@ -9,7 +9,7 @@ Dev Notes:
 
 - ⚠️ For this use case, only `/pages/byUrl?url=<url>` and `/pages/<pageId>/content` are needed and implemented
 
-- ⚠️ determineAemSiteNameBySiteId() (see 1️⃣) returns the aemSiteName for a given siteId which is the jcr:uuid of the site node. A performance optimization could be:
+- ⚠️ determineAemSiteNameBySiteId() (see 1️⃣) returns the aemSiteName for a given siteId (which is the jcr:uuid of the site node). This will be resolved on each render request. A performance optimization could be:
 
   1. look in your cache if a mapping for a given siteId exists
   2. if it exists, serve it, otherwise do lookup via querybuilder & populate the cache
@@ -19,15 +19,23 @@ Dev Notes:
      3. repopulate the cache with new siteId->aemSiteName entry
   4. try 2️⃣ again
   
-- ❓ How can the edge based content API impl be behind the API router?
+- ❓ How can the edge based content API Impl be behind the API router?
   
-  💡 The /pages endpoint will be bucketed: `author-p<programId>-e<envId>.adobeaemcloud.com/adobe/pages`. The API router is able to route all bucketed requests that have the path /adobe/pages to the same Cloudflare Worker.
+  💡 The /pages endpoint will be bucketed: for production the endpoint will be:
 
-- ❓ How does the function how about the AEM context aka. Author endpoint.
+   `author-p<programId>-e<envId>.adobeaemcloud.com/adobe/pages` 
+   
+   For the time being, it is published under an experimental endpoint:
+
+   `author-p<programId>-e<envId>.adobeaemcloud.com/adobe/experimental/aspm-expires-20251231/pages`
+   
+   The API router is able to route all bucketed requests that have the path /adobe/pages to the same Cloudflare Worker. The Cloudflare Worker receives a request on the /adobe/pages path. The X-ADOBE-ROUTING header contains the program and environment information (eg. program=1234,environment=567) so that it can deduce which AEM authoring instance (also bucketed) to query.
+
+- ❓ How does the function know about the AEM context aka. Author endpoint.
   
   💡 The XWalk Renderer will need to extract the program and env information from the XwalkPageId. This is specified in the fstab.yaml and determines the mountpoint. The new mountpoint will be of shape:
   ```
-  https://xwalk-renderer.adobeaem.workers.dev/xwalkpage/130360:1272151:1534567d-9937-4e40-85ff-369a8ed45367/main
+  https://xwalk-renderer.adobeaem.workers.dev/xwalkpages/130360:1272151:1534567d-9937-4e40-85ff-369a8ed45367/main
                                     programId------------^
                                     envId------------------------^
                                     siteId (AEM jcr:uuid)--------------------------^
@@ -35,41 +43,68 @@ Dev Notes:
   ```
 
 
-- ℹ️ Example `fetchHtmlUrl` request going into 1️⃣ and response coming out of 2️⃣:
+- ℹ️ Example `fetchHtmlUrl` requests:
+  
+  1️⃣ `https://xwalk-renderer-poc.adobeaem.workers.dev/xwalkpages/130360%3A1272151%3A1534567d-9937-4e40-85ff-369a8ed45367/main/index.html`
 
-  `http://localhost:8787/pages/byUrl?url=https%3A%2F%2Fauthor-p130360-e1272151.adobeaemcloud.com%2Fbin%2Ffranklin.delivery%2Fadobe-rnd%2Faem-boilerplate-xwalk%2Fmain%2Fdrafts%2Fdrudolph%2Fquote.html`
+  this will be mapped internally to a new request:
 
-  Example Response:
+  2️⃣ `https://author-p130360-e1272151.adobeaemcloud.com/adobe/experimental/aspm-expires-20251231/pages/byUrl?url=https%3A%2F%2Fxwalk-renderer-poc.adobeaem.workers.dev%2Fxwalkpages%2F130360%3A1272151%3A1534567d-9937-4e40-85ff-369a8ed45367%2Fmain%2Findex.html'`
 
+  Response:
   ```json
   {
-    "id": "3acd7b64-1bf1-48cb-ad51-5f82f481cdac",
-    "siteId": "8a88aa9a-da0f-40d4-9795-055172302541",
-    "title": "Quote",
-    "parentPageId": "d7eaf451-41a3-4693-ac1b-a8aba8b84f58",
-    "description": "If my calculations are correct, when this baby hits 88 miles per hour you're gonna see some serious ...",
-    "created": {
-      "at": "Wed Jan 08 2025 08:13:23 GMT+0000",
-      "by": "drudolph@adobe.com"
-    },
-    "modified": {
-      "at": "Fri Apr 11 2025 11:12:11 GMT+0000",
-      "by": "terinmez@adobe.com"
-    },
-    "published": {
-      "at": "Fri Mar 28 2025 08:50:31 GMT+0000",
-      "by": "drudolph@adobe.com"
-    },
-    "path": "/drafts/drudolph/quote"
+    "id":"22f28cd6-d6b1-40c2-abee-7461a7cbacc8",
+    "siteId":"1534567d-9937-4e40-85ff-369a8ed45367",
+    "title":"Index",
+    "created": { "at":"Sun Apr 13 2025 20:25:56 GMT+0000", "by":"terinmez@adobe.com" },
+    "modified": { "at":"Sun Apr 13 2025 20:54:44 GMT+0000","by":"terinmez@adobe.com"},
+    "path":"index"
   }
   ```
+
+  3️⃣ `https://author-p130360-e1272151.adobeaemcloud.com/adobe/experimental/aspm-expires-20251231/pages/22f28cd6-d6b1-40c2-abee-7461a7cbacc8/content`
+
+  Response:
+  ```html
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>Index</title>
+    </head>
+    <body>
+      <header></header>
+      <main>
+        <div>
+          <div class="hero"></div>
+        </div>
+        <div>
+          <h1>Lorem Ipsum</h1>
+
+            <p>Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit...<br>There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain... Tanju was here ...</p>
+
+        </div>
+        <div></div>
+        <div>
+          <h1>Boilerplate Highlights?</h1>
+
+            <p>Find some of our favorite staff picks below:</p>
+
+          <div class="cards"></div>
+        </div>
+      </main>
+      <footer></footer>
+    </body>
+  </html>
+  ```
+
 
 ```mermaid
 sequenceDiagram
     participant consumer as Consumer Helix UE
     participant xwalk as XWalk Renderer (Cloudflare)
     box slategray <br/>author-p{programId}-e{envId}.adobeaemcloud.com
-      participant pages as /pages Impl (Cloudflare)
+      participant pages as /adobe/pages Service (Cloudflare)
       participant aem as AEM Author Instance<br/>(JVM)
     end
     consumer ->> xwalk: GET {fetchHtmlUrl}
