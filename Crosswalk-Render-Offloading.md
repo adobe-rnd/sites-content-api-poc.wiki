@@ -7,8 +7,18 @@ Dev Notes:
 
 - ⚠️✅ Passthrough 400, 401 Errors on AEM to caller not implemented, e.g. when token Content API -> AEM has expired.
 
-- ⚠️ For this use case, only `/pages?siteId=<siteId>&path=<path>` and `/pages/<pageId>/content` are needed and implemented
+- ⚠️ For this use case, only `/pages/byUrl?url=<url>` and `/pages/<pageId>/content` are needed and implemented
 
+- ⚠️ determineAemSiteNameBySiteId() (see 1️⃣) returns the aemSiteName for a given siteId which is the jcr:uuid of the site node. A performance optimization could be:
+
+  1. look in your cache if a mapping for a given siteId exists
+  2. if it exists, serve it
+  3. if 2️⃣ fails with served cache entry:
+     1. invalidate mapping entry
+     2. do a lookup via querybuilder
+     3. repopulate the cache with new siteId->aemSiteName entry
+  4. try 2️⃣ again
+  
 - ❓ How can the edge based content API impl be behind the API router?
   
   💡 The /pages endpoint will be bucketed: `author-p<programId>-e<envId>.adobeaemcloud.com/adobe/pages`. The API router is able to route all bucketed requests that have the path /adobe/pages to the same Cloudflare Worker.
@@ -54,9 +64,6 @@ Dev Notes:
   }
   ```
 
-# Version 1
-- `/pages/byUrl` does not make sense because one needs to know the bucket to actually call the endpoint before.
-
 ```mermaid
 sequenceDiagram
     participant consumer as Consumer Helix UE
@@ -69,9 +76,9 @@ sequenceDiagram
     activate xwalk
       xwalk ->> pages: GET /pages/byUrl?url={fetchHtmlUrl}
       activate pages
-        pages ->> pages: 1️⃣ determineAemSiteNameByOwnerAndRepo()
+        pages ->> pages: 1️⃣ determineAemSiteNameBySiteId(), unless cached
         activate pages
-          pages ->> aem: 1️⃣ /bin/querybuilder.json
+          pages ->> aem: /bin/querybuilder.json
           activate aem
             aem -->> pages: return /conf/{aemSiteName}/ in jcr:path (JSON)
           deactivate aem
@@ -79,45 +86,7 @@ sequenceDiagram
         deactivate pages
         pages ->> pages: 2️⃣ determinePageInfoByAemSiteNameAndPagePath()
         activate pages
-          pages ->> aem: 2️⃣ /bin/querybuilder.json
-          activate aem
-            aem -->> pages: return JCR Node Hits (JSON)
-          deactivate aem
-          pages -->> pages: return pageId, siteId, parentPageId ...
-        deactivate pages
-        pages -->> xwalk: return page data with pageId (JSON)
-      deactivate pages
-      xwalk ->> pages: GET /pages/<pageId>/content
-      activate pages
-        pages ->> aem: GET /content/(org)/site/path.json
-        activate aem
-          aem -->> pages: return JCR Nodes(JSON)
-        deactivate aem
-        pages -->> xwalk: return page content (HTML)
-      deactivate pages
-      xwalk -->> consumer: return
-    deactivate xwalk
-
-```
-
-# Version 2
-- use `/pages?siteId={siteId}&path={path}` to filter down result set and return 1 item in the result set.
-
-```mermaid
-sequenceDiagram
-    participant consumer as Consumer Helix UE
-    participant xwalk as XWalk Renderer (Cloudflare)
-    box slategray <br/>author-p{programId}-e{envId}.adobeaemcloud.com
-      participant pages as /adobe/pages Impl (Cloudflare)
-      participant aem as AEM Author Instance<br/>(JVM)
-    end
-    consumer ->> xwalk: GET /xwalkpage/{programId}:{envId}:{siteId}<br/>/{branch}/{path}
-    activate xwalk
-      xwalk ->> pages: GET /adobe/pages?siteId={siteId}&path={path}
-      activate pages
-        pages ->> pages: 2️⃣ determinePageInfoBySiteIdAndPagePath()
-        activate pages
-          pages ->> aem: 2️⃣ /bin/querybuilder.json
+          pages ->> aem: /bin/querybuilder.json
           activate aem
             aem -->> pages: return JCR Node Hits (JSON)
           deactivate aem
