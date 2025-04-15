@@ -12,7 +12,7 @@ Dev Notes:
 - ⚠️ determineAemSiteNameBySiteId() (see 1️⃣) returns the aemSiteName for a given siteId which is the jcr:uuid of the site node. A performance optimization could be:
 
   1. look in your cache if a mapping for a given siteId exists
-  2. if it exists, serve it
+  2. if it exists, serve it, otherwise do lookup via querybuilder & populate the cache
   3. if 2️⃣ fails with served cache entry:
      1. invalidate mapping entry
      2. do a lookup via querybuilder
