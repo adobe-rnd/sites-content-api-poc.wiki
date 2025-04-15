@@ -30,12 +30,13 @@ sequenceDiagram
         deactivate pages
         pages -->> xwalk: return page data with pageId (JSON)
       deactivate pages
-      xwalk ->> pages: GET /pages/<pageId>/content
+      xwalk ->> pages: GET /pages/{pageId}/content
       activate pages
-        pages ->> aem: GET /content/(org)/site/path.json
+        pages ->> aem: GET /_jcr_id/{pageId}.6.json
         activate aem
-          aem -->> pages: return JCR Nodes(JSON)
+          aem -->> pages: return JCR Nodes (JSON)
         deactivate aem
+        pages ->> pages: json2html()
         pages -->> xwalk: return page content (HTML)
       deactivate pages
       xwalk -->> consumer: return
@@ -45,15 +46,22 @@ sequenceDiagram
 
 
 Dev Notes:
-- ✅ Fetching pages via `/_jcr_id/<UUID>.1.json` works, query builder is not needed
+- In this repo the Content API Service Endpoint is implemented as a Cloudflare Worker and it is deployed as `sites-content-api.adobeaem.workers.dev`
+
+- The XWalk Renderer is at https://github.com/adobe-rnd/xwalk-renderer-poc and is deployed to Cloudflare as `xwalk-renderer-poc.adobeaem.workers.dev`
+
+- ⚠️ For this use case, only `/pages/byUrl?url=<url>` and `/pages/<pageId>/content` of the Content API are needed and implemented
+
+- ⚠️ `sites-content-api.adobeaem.workers.dev` keeps a development token in its secret store in order to be able to access the AEM instance. This token is only 24h valid. This needs to be changed to a TECC based service account approach.
+
+
+- ✅ Fetching the content of the page via `/_jcr_id/<UUID>.6.json` works, thus query builder is not needed
 
 - 🛑 ✅ to render HTML for /pages/<uuid>/content in the context of Edge Delivery Services we need the JSON models from UE in order to determine the sequencing of the properties to render. This is tricky as we would need the "external" Edge Delivery Services URL of a page/project.
   
   this is solved: When a block is edited via UE, the modelFields property is written. It is needed to determine the sequence of processing the relevant props, e.g. `modelFields: [image,text]` means, image comes before text.
 
 - ⚠️✅ Passthrough 400, 401 Errors on AEM to caller not implemented, e.g. when token Content API -> AEM has expired.
-
-- ⚠️ For this use case, only `/pages/byUrl?url=<url>` and `/pages/<pageId>/content` are needed and implemented
 
 - ⚠️ determineAemSiteNameBySiteId() (see 1️⃣) returns the aemSiteName for a given siteId (which is the jcr:uuid of the site node). This will be resolved on each render request. A performance optimization could be:
 
