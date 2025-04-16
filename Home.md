@@ -1,3 +1,5 @@
+# Hackathon 2025 ‐ XWalk Render Offloading with Content API
+
 The hackathon focused on implementing the new Content API Specification for an AEM Edge variant (known internally as “XWalk”). The primary goal was to accelerate development by moving certain functionalities out of AEM Sites and into lightweight Cloudflare-based services in front of the AEM Cloud instances. A related objective was to evaluate the developer experience of using the new Content API and identify opportunities to improve it.
 
 ### Innovations
