@@ -26,6 +26,6 @@ The hackathon focused on implementing the new Content API Specification for an A
 ### Next Steps
 - Finalize Authentication: Replace the current 24-hour development token and use the IMS token provided by the API user (Helix in case of XWalk rendering)
 
-- Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. 
+- Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. Also see https://github.com/adobe-rnd/sites-content-api-poc/wiki/Content-API-Implementations
 
 - Extend API Coverage: Implement additional Content API endpoints, formalize the caching strategy for site name lookups. Identify discovery use cases in the Content API and propose to move those to api.adobeaemcloud.com .
