@@ -24,7 +24,7 @@ The hackathon focused on implementing the new Content API Specification for an A
 - Caching & Performance: Each Edge Delivery Services rendering request currently triggers three separate calls to AEM—one for site name resolution, one for page data, and one for page content. Introducing a caching strategy (to store site ID-to-name mappings) could reduce these calls to two. Additionally, combining /pages/{pageId} and /pages/{pageId}/content into a single query could theoretically reduce calls to just one.
 
 ### Next Steps
-- Finalize Authentication: Replace the current 24-hour development token with a TECC-based service account to support production-level security.
+- Finalize Authentication: Replace the current 24-hour development token and use the IMS token provided by the API user (Helix in case of XWalk rendering)
 
 - Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. 
 
