@@ -12,11 +12,11 @@ There different options for a production deployment of the Content API and we ne
 | - API Security (IMS Auth etc.) and Content Security (ACLs) are already solved and sort ob build in |                                              |
 | - Operational aspects (Monitoring, Logs in Splunk, API Router, etc.) are already solved            |                                              |
 | - Flexible deployment for AEM Author & AEM Publish buckets            |                                              |
-## JS out of process based impl
+## JS out of process based implementation
 
-| Pro | Con |
-|-----|-----|
-|     |     |
-|     |     |
-|     |     |
+| Pro                                                                         | Con                                                                                           |
+|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| - Faster turn arround (PLG)                                                 | - API routes which require multiple resources need multiple AEM JSON calls                    |
+| - Likely better scaling by useing serverless/edge stack vs. JVM             | - No code re-use / references from previous AEM API implementations                           |
+| - Could be blueprint for other Content API impls for Sharepoint, GDrive, DA | - Operational aspects (Monitoring, Logs in Splunk, API Router, etc.) must be set up seperatly |
 
