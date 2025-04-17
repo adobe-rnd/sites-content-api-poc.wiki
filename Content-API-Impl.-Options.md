@@ -20,3 +20,50 @@ There different options for a production deployment of the Content API and we ne
 | - Likely better scaling by useing serverless/edge stack vs. JVM             | - No code re-use / references from previous AEM API implementations                           |
 | - Could be blueprint for other Content API impls for Sharepoint, GDrive, DA | - Operational aspects (Monitoring, Logs in Splunk, API Router, etc.) must be set up seperatly |
 
+
+## Alternative presentation
+
+<table>
+  <thead>
+    <tr>
+      <th style="vertical-align: top; text-align: left;">
+        JavaScript (Worker / out‑of‑process)
+      </th>
+      <th style="vertical-align: top; text-align: left;">
+        AEM (Java‑based)
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="vertical-align: top;">
+        <strong>Pros</strong><br>
+        – Multiple Orders of magnitude Faster turnaround (PLG) for feature iterations<br>
+        – Likely better horizontal scaling via serverless/edge versus JVM<br>
+        - Can become a blueprint for future Content‑API variants (SharePoint, G‑Drive, DA, …) 
+      </td>
+      <td style="vertical-align: top;">
+        <strong>Pros</strong><br>
+        – API implementation follows other AEM APIs → high code‑reuse<br>
+        – Implementation runs close to the data (JCR)<br>
+        – Routes needing several resource look‑ups are fast<br>
+        – Security (IMS Auth, ACLs) already built‑in<br>
+        – Operational stack (monitoring, Splunk logs, API Router…) already in place<br>
+        – Flexible deployment to Author <em>and</em> Publish buckets
+      </td>
+    </tr>
+    <tr>
+      <td style="vertical-align: top;">
+        <strong>Cons</strong><br>
+        – Routes touching many resources require multiple AEM JSON calls<br>
+        – No direct code‑reuse from existing AEM API implementations<br>
+        – (For Cloudflare monitoring, logging etc. needs to be setup, with EthosFlex it would be included)
+      </td>
+      <td style="vertical-align: top;">
+        <strong>Cons</strong><br>
+        – Slower iteration cadence—tied to AEM release cycle<br>
+        – In‑progress requests consume JVM resources
+      </td>
+    </tr>
+  </tbody>
+</table>
