@@ -1,0 +1,1 @@
+# Considerations for the future implementation of the Content API
