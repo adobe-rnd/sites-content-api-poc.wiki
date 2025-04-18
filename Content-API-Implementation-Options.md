@@ -24,7 +24,7 @@ There are different options for a production deployment of the Content API and w
       <td style="vertical-align:top;">
         <strong>Pros</strong><br>
         – Multiple orders‑of‑magnitude faster turnaround (PLG) for feature iterations
-          (≤&nbsp;30 s&nbsp;vs&nbsp;≥ 10 min)<br>
+          (≤&nbsp;30s&nbsp;vs&nbsp;≥ 10 min)<br>
         – Likely better horizontal scaling via serverless/edge versus JVM<br>
         – Can become a Content API Service to expose other content stores
           (SharePoint, G‑Drive, DA, …)
@@ -44,8 +44,8 @@ There are different options for a production deployment of the Content API and w
         <strong>Cons</strong><br>
         – Routes touching many resources require multiple AEM JSON calls<br>
         – No direct code reuse from existing AEM API implementations<br>
-        – (For Cloudflare, monitoring &amp; logging need to be set up;
-          with EthosFlex they would be included)
+        – (For Cloudflare, monitoring &amp; logging needs to be set up;
+          with EthosFlex they are be included)
       </td>
       <td style="vertical-align:top;">
         <strong>Cons</strong><br>
