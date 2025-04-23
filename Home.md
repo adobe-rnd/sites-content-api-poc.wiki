@@ -26,6 +26,6 @@ The hackathon focused on implementing the new Content API Specification for an A
 ### Next Steps
 - Rework Content API Specification: As mentioned the byUrl endpoint has not proven that useful, what would be better is a way to get to the html directly given a siteId and the publishPath of the Page. Also, it was found that if only the json would contain the relevant page data and not all child pages, it would reduce the amount of overfetching. So it will be proposed to introduce a new resolver endpoint `/sites/{siteId}/contentByPath/{pagePublishPath}` which permits to implement the HTML rendering in a Content API Service but ask the Content API deployed with AEM to gather an efficient application/json representation (see sequence diagram below).
 
-- Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. Also see https://github.com/adobe-rnd/sites-content-api-poc/wiki/Content-API-Implementations
+- Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. Also see https://github.com/adobe-rnd/sites-content-api-poc/wiki/Content-API-Impl.-Options
 
 - Extend API Coverage: Implement additional Content API endpoints, formalize the caching strategy for site name lookups. Identify discovery use cases in the Content API and propose to move those to api.adobeaemcloud.com .
