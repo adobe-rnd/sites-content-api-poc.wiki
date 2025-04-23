@@ -24,7 +24,7 @@ The hackathon focused on implementing the new Content API Specification for an A
 - Caching & Performance: Each Edge Delivery Services rendering request currently triggers three separate calls to AEM—one for site name resolution, one for page data, and one for page content. Introducing a caching strategy (to store site ID-to-name mappings) could reduce these calls to two. Additionally, combining /pages/{pageId} and /pages/{pageId}/content into a single query could theoretically reduce calls to just one.
 
 ### Next Steps
-- Finalize Authentication: Replace the current 24-hour development token and use the IMS token provided by the API user (Helix in case of XWalk rendering)
+- Rework Content API Specification: As mentioned the byUrl endpoint has not proven that useful, what would be better is a way to get to the html directly given a siteId and the publishPath of the Page. Also, it was found that if only the json would contain the relevant page data and not all child pages, it would reduce the amount of overfetching. So it will be proposed to introduce a new resolver endpoint `/sites/{siteId}/contentByPath/{pagePublishPath}` which permits to implement the HTML rendering in a Content API Service but ask the Content API deployed with AEM to gather an efficient application/json representation (see sequence diagram below).
 
 - Production Deployment: Evaluate a Worker-based & Javascript developer friendly way to deploy on EthosFlex without bringing in heavy platforms such as OpenWhisk. Also see https://github.com/adobe-rnd/sites-content-api-poc/wiki/Content-API-Implementations
 
